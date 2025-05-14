@@ -19,7 +19,7 @@ Server starts at:
 http://localhost:8080
 ```
 
-Login credentials:
+Ddefault Login credentials:
 
 - **Username:** `admin`
 - **Password:** `ghostpass123`

@@ -21,6 +21,7 @@ GhostC2 is a lightweight, modular post-exploitation framework written in Python.
 ## 🧭 Start Here
 
 - [Getting Started](./Getting-Started)
+- [Operator Quickstart](./Operator-Quickstart)
 - [Payload Generation](./Payload-Generation)
 - [Stagers](./Stagers)
 - [Persistence Techniques](./Persistence)

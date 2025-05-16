@@ -1,71 +1,68 @@
+# Payload Generator UI
 
-# 👻 Payload Generator UI
+The Payload Generator UI is a web interface in GhostC2 that allows operators to quickly generate customized payloads for various post-exploitation scenarios.
 
-The GhostC2 Payload Generator lets operators create polymorphic implants from a web-based interface. Payloads support runtime encryption, optional persistence, and compile-to-exe features for Windows delivery.
+## 🔍 Overview
 
----
+Accessible from the main dashboard, the Payload Generator lets you configure:
+- **C2 Beacon URL**
+- **Result Callback URL**
+- **Payload Filename**
+- **Output File Type** (.py or .exe)
+- **Payload Options** (obfuscation, encryption)
 
-## ⚙️ Access
+## 🧪 Usage
 
-Navigate to:
+1. Navigate to `/generate` after logging in.
+2. Fill out the following fields:
 
+### Input Fields
+
+| Field | Description | Default |
+|-------|-------------|---------|
+| `C2 Beacon URL` | Where the payload connects back for tasking | `http://localhost:8080/beacon` |
+| `Result URL` | Where results/exfil data are sent | `http://localhost:8080/result` |
+| `Filename` | Custom name for output payload | Auto-generated if blank |
+| `File Type` | Output format | `.py` |
+| `Obfuscate` | Enable obfuscation (optional) | ❌ |
+| `Encrypt` | Enable AES-256 encryption (optional) | ❌ |
+
+3. Click **Generate Payload**.
+4. You will be redirected to download the file.
+
+## ⚙️ Output Location
+
+Payloads are saved in the `builds/` directory:
 ```
-/generate
-```
-
-You must be logged in as an authenticated operator.
-
----
-
-## 🧪 Features
-
-| Option              | Description                                                                          |
-|---------------------|--------------------------------------------------------------------------------------|
-| `Beacon URL`        | The endpoint the payload will beacon to (e.g., http://yourc2.com/beacon)            |
-| `Result URL`        | The endpoint for sending execution results (e.g., http://yourc2.com/result)         |
-| `Format`            | Choose output format: `.py`, `.exe`, `.bat`, `.ps1`                                 |
-| `Obfuscate Strings` | Renames variables, scrambles identifiers (experimental)                             |
-| `AES Encrypt`       | Encrypts beacon and result data using AES before transmission                      |
-| `Add Persistence`   | Includes basic startup persistence stub (optional, in development)                 |
-
----
-
-## 📦 Output
-
-After generation:
-- Payload is saved in `builds/` directory
-- Browser auto-redirects to download the generated file
-
-Example output:
-```
-ghost_payload_20250516_153412.py
+/GhostC2/builds/<filename>.py or .exe
 ```
 
+## 🔐 Notes
+
+- All EXE files are generated using PyInstaller.
+- Obfuscation and encryption are optional but recommended for evasion.
+- Use the `/api/server-ip` route for autofill logic in UI JavaScript.
+
+## 📁 Related Files
+
+- `templates/generate.html`
+- `server/app.py` — Flask route `/generate`
+- `tools/generate_payload.py` — core logic for payload generation
+
+## 📦 Example Command (Backend)
+
+```bash
+python3 tools/generate_payload.py \
+  --c2 http://10.0.0.5:8080/beacon \
+  --result http://10.0.0.5:8080/result \
+  --exe --obfuscate --encrypt \
+  --output builds/ghost_payload_20250516_131500.exe
+```
+
+## 📌 Tip
+
+Use `localStorage` or cookies to save frequently used settings in the form.
+
 ---
 
-## 🖥️ Notes
-
-- `.exe` payloads are compiled with PyInstaller (`--onefile`, `--noconsole`)
-- All payloads use a polymorphic template with randomized variable names per build
-- You can trigger builds without leaving the GhostC2 dashboard
-
----
-
-## 🔒 Security Notes
-
-- Payloads are encrypted on-disk and in transit
-- AES keys are embedded per-build (future: detached key exchange)
-- Obfuscation is static for now; dynamic stub engine coming in v2
-
----
-
-## 🛠️ Planned Features
-
-- Real-time build log and status
-- Icon injection and PE spoofing for EXEs
-- Remote stager loader templates for `.bat` / `.ps1`
-- Environment-aware evasion options
-
----
-
-**Last Updated:** May 16, 2025
+Made for GhostC2 • Stay spooky.
